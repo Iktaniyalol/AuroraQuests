@@ -255,7 +255,8 @@ public class Quest extends EventBus {
         if (hasMoneyReward && questMoney > 0) {
             JesHook.intent(player.getUniqueId(), questMoney, true,
                     "SOURCE", "quests", "quest-reward",
-                    "{\"quest\":\"" + definition.getId() + "\"}");
+                    "{\"quest\":\"" + definition.getId() + "\",\"pool\":\"" + pool.getId()
+                            + "\",\"difficulty\":\"" + definition.getDifficulty() + "\"}");
         }
         RewardExecutor.execute(rewards.values().stream().toList(), player, 1, placeholders);
     }
