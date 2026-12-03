@@ -55,7 +55,8 @@ public class LevelledMobKillObjective extends TypedObjective {
 
     @Override
     public List<ObjectiveFilter> getFilters() {
-        return Lists.newArrayList(RangeFilter.rangeFilter(definition.getArgs(), "level"));
+        var range = RangeFilter.rangeFilter(definition.getArgs(), "level");
+        return range == null ? Lists.newArrayList() : Lists.newArrayList(range);
     }
 
     public static Double getMobLevel(LivingEntity livingEntity) {

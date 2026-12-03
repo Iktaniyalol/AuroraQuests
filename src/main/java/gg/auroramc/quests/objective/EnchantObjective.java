@@ -2,6 +2,7 @@ package gg.auroramc.quests.objective;
 
 import com.google.common.collect.Lists;
 import gg.auroramc.aurora.api.item.TypeId;
+import gg.auroramc.quests.AuroraQuests;
 import gg.auroramc.quests.api.objective.ObjectiveDefinition;
 import gg.auroramc.quests.api.objective.TypedObjective;
 import gg.auroramc.quests.api.objective.filter.RangeFilter;
@@ -25,6 +26,10 @@ public class EnchantObjective extends TypedObjective {
     }
 
     public void onEnchant(EnchantItemEvent e) {
+        if (AuroraQuests.getInstance().getConfig().getBoolean("debug", false)) {
+            AuroraQuests.getInstance().getLogger().info("[diag-enchant] fired: player=" + e.getEnchanter().getName()
+                    + " cancelled=" + e.isCancelled() + " enchants=" + e.getEnchantsToAdd());
+        }
         var player = e.getEnchanter();
         if (player != data.profile().getPlayer()) return;
 
@@ -38,6 +43,7 @@ public class EnchantObjective extends TypedObjective {
 
     @Override
     public List<ObjectiveFilter> getFilters() {
-        return Lists.newArrayList(RangeFilter.rangeFilter(definition.getArgs(), "level"));
+        var range = RangeFilter.rangeFilter(definition.getArgs(), "level");
+        return range == null ? Lists.newArrayList() : Lists.newArrayList(range);
     }
 }

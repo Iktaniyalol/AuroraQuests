@@ -52,6 +52,10 @@ public class BrewingObjective extends StringTypedObjective {
             return;
         }
 
+        if (AuroraQuests.getInstance().getConfig().getBoolean("debug", false)) {
+            AuroraQuests.getInstance().getLogger().info("[diag-brew] stand opened by " + player.getName()
+                    + " cancelled=" + event.isCancelled() + " at " + inventory.getLocation());
+        }
         final InventoryHolder holder = inventory.getHolder();
         if (holder == null) {
             return;
@@ -65,6 +69,10 @@ public class BrewingObjective extends StringTypedObjective {
     }
 
     public void onBrew(BrewEvent event) {
+        if (AuroraQuests.getInstance().getConfig().getBoolean("debug", false)) {
+            AuroraQuests.getInstance().getLogger().info("[diag-brew] brew event at " + event.getBlock().getLocation()
+                    + " cancelled=" + event.isCancelled() + " tracked=" + brewingStands.containsKey(event.getBlock().getLocation()));
+        }
         var player = brewingStands.get(event.getBlock().getLocation());
         if (player == null) return;
 

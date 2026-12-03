@@ -1,6 +1,7 @@
 package gg.auroramc.quests.api.objective;
 
 import gg.auroramc.aurora.api.AuroraAPI;
+import gg.auroramc.aurora.api.item.TypeId;
 import gg.auroramc.aurora.api.message.Placeholder;
 import gg.auroramc.quests.AuroraQuests;
 import gg.auroramc.quests.api.event.BukkitEventBus;
@@ -136,6 +137,10 @@ public abstract class Objective extends EventBus {
                 this.publish(EventType.TASK_COMPLETED, this);
                 dispose();
             }
+        } else if (AuroraQuests.getInstance().getConfig().getBoolean("debug", false)) {
+            AuroraQuests.getInstance().getLogger().info("[diag-progress] rejected: " + quest.getId() + "/" + definition.getId()
+                    + " player=" + meta.getPlayer().getName() + " type=" + meta.getVariable("type", TypeId.class)
+                    + " level=" + meta.getVariable("level", Double.class));
         }
     }
 

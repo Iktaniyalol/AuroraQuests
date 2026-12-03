@@ -42,9 +42,11 @@ public class RangeFilter implements ObjectiveFilter {
     public static RangeFilter rangeFilter(ConfigurationSection args, String key) {
         if (args.contains(key)) {
             return new RangeFilter(key, args.getDouble(key));
-        } else {
+        }
+        if (args.contains("min-" + key) || args.contains("max-" + key)) {
             return new RangeFilter(key, args.getDouble("min-" + key), args.getDouble("max-" + key));
         }
+        return null;
     }
 
     public static ObjectiveMeta with(ObjectiveMeta meta, String key, Double value) {
