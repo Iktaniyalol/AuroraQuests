@@ -68,7 +68,7 @@ public class QuestsCommand extends BaseCommand {
     @Description("Opens the quest menu for another player in a specific pool")
     @CommandCompletion("@players @pools|none|all true|false")
     @CommandPermission("aurora.quests.admin.open")
-    public void onOpenMenu(CommandSender sender, @Flags("other") Player target, @Default("none") String poolId, @Default("false") Boolean silent) {
+    public void onOpenMenu(CommandSender sender, @Flags("other") Player target, @Default("none") String poolId, @Default("false") Boolean silent, @Optional String backCommand) {
         var profile = plugin.getProfileManager().getProfile(target);
         if (profile == null) {
             Chat.sendMessage(sender, plugin.getConfigManager().getMessageConfig(sender).getDataNotLoadedYet(), Placeholder.of("{target}", target.getName()));
@@ -84,7 +84,11 @@ public class QuestsCommand extends BaseCommand {
                 return;
             }
             if (pool.isUnlocked()) {
-                new PoolMenu(profile, pool).open();
+                if (backCommand != null && !backCommand.isBlank()) {
+                    new PoolMenu(profile, pool, () -> target.performCommand(backCommand)).open();
+                } else {
+                    new PoolMenu(profile, pool).open();
+                }
                 if (!silent) {
                     Chat.sendMessage(sender, plugin.getConfigManager().getMessageConfig(sender).getMenuOpened(), Placeholder.of("{player}", target.getName()));
                 }
